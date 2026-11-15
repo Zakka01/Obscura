@@ -10,7 +10,7 @@ const MasonryGallery = (props) => {
     const location = useLocation()
     
     return (
-        <div className="max-h-[200rem] overflow-hidden mb-20 [mask-image:linear-gradient(to_bottom,black_95%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_95%,transparent_100%)]">
+        <div className="max-h-[200rem] overflow-hidden mb-20 mask-[linear-gradient(to_bottom,black_95%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_95%,transparent_100%)]">
             <div className="columns-2 md:columns-3 gap-4 ">
                 {props.images.map((image) => (
                     <div 
