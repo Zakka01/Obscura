@@ -42,9 +42,8 @@
 
 
 #headline {
-    font-size: clamp(4rem, 15vw, 15rem);
+    font-size: clamp(2rem, 9vw, 10rem);
     line-height: 0.85;
-    letter-spacing: -10px;
     font-family: monospace;
 }
 

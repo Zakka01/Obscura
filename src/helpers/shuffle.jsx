@@ -12,5 +12,4 @@ const Shuffle = (array) => {
     return result;
 }
 
-
 export default Shuffle

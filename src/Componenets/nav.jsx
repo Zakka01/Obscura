@@ -6,7 +6,6 @@ import useResize from "../hooks/useHandleResize";
 
 const Nav = () => {
 
-    const screenSize = useResize()
     let Menu = ["Home", "Wallpapers", "Street Photography", "textures"]
 
     return (
