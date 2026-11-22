@@ -16,8 +16,20 @@ const PopUp = (props) => {
     const navigate = useNavigate()
 
     const statics = useFetch(`https://api.unsplash.com/photos/${props.image.id}/statistics`)
-    console.log(props.image)
-    console.log(statics)
+
+    const handleDownload = async () => {
+        const response = await fetch(props.image.urls.full);
+        const blob = await response.blob();
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = `${props.image.slug}.jpg`;
+
+        link.click();
+        URL.revokeObjectURL(url);
+    };
 
     let Details = [
         {
@@ -74,7 +86,9 @@ const PopUp = (props) => {
                                 </div>
 
                             ))}
-                            <button className="bg-neutral-950 font-mono px-4 py-1 text-neutral-50 cursor-pointer rounded-sm uppercase text-[12px] hover:bg-neutral-700 duration-300">Download</button>
+                            <button  
+                                onClick={handleDownload}
+                                className="bg-neutral-950 font-mono px-4 py-1 text-neutral-50 cursor-pointer rounded-sm uppercase text-[12px] hover:bg-neutral-700 duration-300">Download</button>
                         </div>
                     </header>
 
