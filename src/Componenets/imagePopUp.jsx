@@ -64,12 +64,12 @@ const PopUp = (props) => {
             <section className="fixed inset-0 w-full h-full flex justify-center items-center bg-black/50">
 
                 <div 
-                    onClick={() => navigate("/")} 
-                    className="fixed top-5 right-5 z-50 bg-white h-8 w-8 rounded-md flex items-center justify-center cursor-pointer shadow-md border border-transparent hover:border-neutral-600 duration-200">
+                    onClick={() => navigate(-1)}
+                    className="fixed top-5 right-5 z-50 bg-white h-8 w-8 rounded-none flex items-center justify-center cursor-pointer shadow-md border border-transparent hover:border-neutral-600 duration-200">
                     <img src={plus} className="rotate-45 h-6 w-6 object-contain"/>
                 </div>
 
-                <div className="rounded-xl z-100 fixed bg-neutral-100 border border-neutral-300/80 w-[80%] h-screen mt-8 pb-10 items-center flex flex-col gap-5 overflow-auto">
+                <div className="rounded-none z-100 fixed bg-neutral-100 border border-neutral-300/80 w-[80%] h-screen mt-8 pb-10 items-center flex flex-col gap-5 overflow-auto">
 
                     {/* top things */}
                     <header className="relative flex flex-row justify-between w-full px-6 py-4">
