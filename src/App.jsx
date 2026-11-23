@@ -1,28 +1,38 @@
-import { useState } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
-import Home from './Pages/Home'
-import PopUp from "./Componenets/imagePopUp"
-import './App.css'
+import { useState } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router";
+import Home from "./Pages/Home";
+import PopUp from "./Componenets/imagePopUp";
+import "./App.css";
+import ImagesPage from "./Pages/ImagesPage"
+import Login from "./Pages/login"
 
 function App() {
-
   const location = useLocation();
   const backgroundLocation = location.state?.backgroundLocation;
 
+
   return (
     <>
-      <Routes location={backgroundLocation || location}>
-        <Route path="/" element={<Home/>}/>
-        <Route path="/Image/:imageSlug" element={<PopUp/>}/>
-      </Routes>
+      <div className="">
 
-      {backgroundLocation && (
-        <Routes>
-          <Route path="/Image/:imageSlug" element={<PopUp image={location.state.image} />} />
+        <Routes location={backgroundLocation || location}>
+          <Route path="/" element={<Home />} />
+
+          <Route path="/Images/Wallpapers" element={<ImagesPage type={"wallpapers"} />} />
+          <Route path="/Images/street-photography" element={<ImagesPage type={"street photography"}/>} />
+          <Route path="/Images/textures" element={<ImagesPage type={"textures"} />} />
+          <Route path="/Login" element={<Login />} />
+
         </Routes>
-      )}
-      </>
-  )
+
+        {backgroundLocation && (
+          <Routes>
+            <Route path="/Images/:imageSlug"element={<PopUp image={location.state.image}/>} />
+          </Routes>
+        )}
+      </div>
+    </>
+  );
 }
 
-export default App
+export default App;

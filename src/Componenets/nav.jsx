@@ -1,12 +1,35 @@
 import React from "react";
 import un from "../assets/unsplash.png"
-import useResize from "../hooks/useHandleResize";
+import { useNavigate } from "react-router";
 
 
 
 const Nav = () => {
 
-    let Menu = ["Home", "Wallpapers", "Street Photography", "textures"]
+    const navigate = useNavigate()
+
+    let Menu = [
+        {
+            id: 1,
+            where: "Home",
+            link: '/'
+        },
+        {
+            id: 2,
+            where: "Wallpapers",
+            link: '/Images/Wallpapers'
+        },
+        {
+            id: 3,
+            where: "Street Photography",
+            link: '/Images/street-photography'
+        },
+        {
+            id: 4,
+            where: "textures",
+            link: '/Images/textures'
+        }
+    ]
 
     return (
         <>
@@ -17,21 +40,21 @@ const Nav = () => {
                         <div className="flex flex-row gap-5 items-center"> 
 
                             {/* logo */}
-                            <img className="h-6 w-6" src={un} alt="" />
+                            <img onClick={() => navigate("/")} className="h-6 w-6 cursor-pointer" src={un} alt="" />
 
                             <h3>/</h3>
                             <ul className="flex text-neutral-800 flex-row items-center justify-center gap-5 text-[12px]">
                                 {Menu.map((item) => (
-                                    <li key={item} className="cursor-pointer text-neutral-900 hover:text-cyan-600 divide-neutral-300" >{item}</li>
+                                    <li key={item.id} onClick={() => navigate(item.link)} className="cursor-pointer text-neutral-900 hover:text-[#ed4f00] divide-neutral-300" >{item.where}</li>
                                 ))}
                             </ul>
                         </div>
 
                                 
                         <div className="flex flex-row justify-end gap-3 items-center text-[12px]">
-                            <button className="bg-cyan-600/70 px-5 py-2 text-cyan-100 cursor-pointer hover:bg-cyan-700 hover:text-neutral-100 duration-700">Log In</button>
+                            <button onClick={() => navigate("/login")} className="bg-[#ed4f00] shadow-2xl px-5 py-2 text-cyan-100 cursor-pointer hover:bg-[#b93e00] hover:text-neutral-100 duration-700">Log In</button>
                             
-                            <button className="bg-neutral-300 px-4 py-2 text-neutral-800 cursor-pointer  border border-transparent hover:border-neutral-600 duration-500">Submit an image</button>
+                            <button className="px-4 py-2 text-neutral-700 cursor-pointer border border-neutral-600 hover:border-[#ed4f00] hover:text-[#ed4f00] duration-500">Submit an image</button>
                         </div>
 
                     </div>
@@ -48,7 +71,7 @@ const Nav = () => {
 
                                 
                         <div className="flex justify-end text-[12px]">
-                             <button className="bg-cyan-600/70 px-5 py-2 text-cyan-100 cursor-pointer hover:bg-cyan-700 hover:text-neutral-100 duration-700">Log In</button>
+                             <button className="bg-[#ed4f00] px-5 py-2 text-cyan-100 cursor-pointer hover:bg-cyan-700 hover:text-neutral-100 duration-700">Log In</button>
                         </div>
 
                     </div>
