@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import un from "../assets/unsplash.png";
 import plus from "../assets/plus-sign-stroke-rounded.svg"
 import { useNavigate } from "react-router";
@@ -6,10 +6,17 @@ import { useNavigate } from "react-router";
 const Login = () => {
 
     const navigate = useNavigate()
+    const [userEmail, setUserEmail] = useState("")
+    const [userPassword, setUserPassword] = useState("")
 
-    const [userEmail, setUserEmail] = useState(null)
-    const [userPassword, setUserPassword] = useState(null)
+    const emailRef = useRef()
+    const passwordRef = useRef()
 
+    const setFormValues = (emailValue, passwordValue) => {
+        setUserEmail(emailValue)
+        setUserPassword(passwordValue)
+    }
+   
     return (
         <section className="fixed inset-0 w-full h-full flex justify-center items-center bg-black/60 font-mono">
 
@@ -33,38 +40,40 @@ const Login = () => {
                     </p>
                 </div>
 
-                <form className="space-y-6 w-[85%]">
+                <form className="space-y-6 w-[85%]" method="POST">
                     <div className="">
                         <label
-                        htmlFor="email"
-                        className=" text-slate-900 font-medium text-[13px] tracking-tight inline-block"
-                        >
-                        Email Address
+                            htmlFor="email"
+                            className=" text-slate-900 font-medium text-[13px] tracking-tight inline-block"
+                            >
+                            Email Address
                         </label>
                         <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="john@gmail.com"
-                        required
-                        className="px-4 py-2 text-[13px] text-slate-900 rounded-none w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-1 focus:outline-orange-600 duration-300"
+                            ref={emailRef}
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="john@gmail.com"
+                            required
+                            className="px-4 py-2 text-[13px] text-slate-900 rounded-none w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-1 focus:outline-orange-600 duration-300"
                         />
                     </div>
 
                     <div>
                         <label
-                        htmlFor="password"
-                        className=" text-slate-900 font-medium text-[13px] tracking-tight inline-block"
-                        >
-                        Password
+                            htmlFor="password"
+                            className=" text-slate-900 font-medium text-[13px] tracking-tight inline-block"
+                            >
+                            Password
                         </label>
                         <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="••••••••"
-                        required
-                        className="px-4 py-2 text-[13px] text-slate-900 rounded-none w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-1 focus:outline-orange-600 duration-300"
+                            ref={passwordRef}
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="••••••••"
+                            required
+                            className="px-4 py-2 text-[13px] text-slate-900 rounded-none w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-1 focus:outline-orange-600 duration-300"
                         />
                     </div>
 
@@ -112,6 +121,7 @@ const Login = () => {
                     </div>
 
                     <button
+                        onClick={() => setFormValues(emailRef.current?.value, passwordRef.current?.value)}
                         type="submit"
                         className="w-full py-2 px-3.5 text-sm uppercase font-semibold cursor-pointer tracking-wide text-white border bg-orange-600 hover:bg-orange-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 duration-200"
                     >
