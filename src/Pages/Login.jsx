@@ -32,7 +32,7 @@ const Login = () => {
             <div className="w-full flex flex-col gap-8 items-center justify-center">
                 <img className="h-7 w-7 cursor-pointer" src={un} alt="" />
                 <div className="text-center">
-                    <h1 className="text-stone-900 tracking-tight font-bold text-3xl uppercase">
+                    <h1 className="text-orange-600 tracking-tight font-benton font-bold text-6xl">
                         Welcome !
                     </h1>
                     <p className="text-[13px] tracking-tight">

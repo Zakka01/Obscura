@@ -58,7 +58,7 @@ const Nav = () => {
                                             state: {
                                                 backgroundLocation: location
                                         }})}}
-                                className="bg-orange-600 shadow-2xl px-5 py-2 text-cyan-100 cursor-pointer hover:bg-orange-700 hover:text-neutral-100 duration-700">
+                                className="bg-orange-600 shadow-2xl px-6 py-2 text-cyan-100 cursor-pointer hover:bg-neutral-800 hover:text-neutral-100 duration-400">
                                     Log In
                             </button>
                             
@@ -81,9 +81,7 @@ const Nav = () => {
                         <div className="flex justify-end text-[12px]">
                              <button className="bg-[#ed4f00] px-5 py-2 text-cyan-100 cursor-pointer hover:bg-cyan-700 hover:text-neutral-100 duration-700">Log In</button>
                         </div>
-
                     </div>
-
 
             </header>
         </>

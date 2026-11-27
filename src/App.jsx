@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router";
 import Home from "./Pages/Home";
-import PopUp from "./Componenets/imagePopUp";
+import PopUp from "./Components/imagePopUp";
 import "./App.css";
 import ImagesPage from "./Pages/ImagesPage"
 import Login from "./Pages/login"

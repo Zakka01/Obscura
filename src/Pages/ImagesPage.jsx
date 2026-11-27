@@ -1,16 +1,16 @@
 import React from "react";
-import MasonryGallery from "../Componenets/MasonryGallery";
+import MasonryGallery from "../Components/MasonryGallery";
 import useFetch from "../hooks/useFetch";
-import Nav from "../Componenets/nav";
+import Nav from "../Components/nav";
 
 const ImagesPage = (props) => {
 
     const url = `https://api.unsplash.com/search/photos?query=${props.type}&per_page=30`
-    const images = useFetch(url)
+    const [images, isLoading] = useFetch(url)
 
     return (
         <>
-            <div className="px-12 lg:px-30 h-screen w-full flex flex-col gap-20 font-mono">
+            <div className="px-12 lg:px-30 h-screen w-full flex flex-col gap-20 font-mono bg-(--bg)">
                 <Nav/>
                 <div>
                     <div className="mb-5 flex flex-col gap-1">
@@ -18,7 +18,7 @@ const ImagesPage = (props) => {
                         <p className="text-[12px] tracking-tight">Curated by Unsplash</p>
                         {/* <h4 className="mt-3 text-[15px] text-neutral-800 tracking-tighter">From epic drone shots to inspiring moments in nature — enjoy the best <br /> background for your desktop or mobile.</h4> */}
                     </div>
-                    <MasonryGallery images={images.results || []}/>
+                    <MasonryGallery images={images.results || []} loading={isLoading}/>
                 </div>
             </div>
         </>
