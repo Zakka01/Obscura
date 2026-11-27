@@ -32,6 +32,11 @@ const Nav = () => {
         }
     ]
 
+
+    const handleSbmitImage = () => {
+        // XXXXXXXXXXX
+    }
+
     return (
         <>
             <header className="relative top-5 h-20 w-full flex items-center font-mono text-sm font-medium uppercase whitespace-nowrap">
@@ -62,7 +67,7 @@ const Nav = () => {
                                     Log In
                             </button>
                             
-                            <button className="px-4 py-2 text-neutral-700 cursor-pointer border border-neutral-600 hover:border-[#ed4f00] hover:text-[#ed4f00] duration-500">Submit an image</button>
+                            <button onClick={handleSbmitImage} className="px-4 py-2 text-neutral-700 cursor-pointer border border-neutral-600 hover:border-[#ed4f00] hover:text-[#ed4f00] duration-500">Submit an image</button>
                         </div>
 
                     </div>

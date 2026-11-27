@@ -8,6 +8,7 @@ const Login = () => {
     const navigate = useNavigate()
     const [userEmail, setUserEmail] = useState("")
     const [userPassword, setUserPassword] = useState("")
+    const [message, setMessage] = useState("")
 
     const emailRef = useRef()
     const passwordRef = useRef()
@@ -16,6 +17,34 @@ const Login = () => {
         setUserEmail(emailValue)
         setUserPassword(passwordValue)
     }
+
+
+    const PASSWORD_RULES = [
+        { id: "length", label: "At least 8 characters", test: (pw) => pw.length >= 8 },
+        { id: "upper", label: "At least One uppercase letter", test: (pw) => /[A-Z]/.test(pw) },
+        { id: "lower", label: "At least One lowercase letter", test: (pw) => /[a-z]/.test(pw) },
+        { id: "number", label: "At least One number", test: (pw) => /\d/.test(pw) },
+        { id: "special", label: "At least One special character", test: (pw) => /[^A-Za-z0-9]/.test(pw) },
+    ];
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (!userPassword){
+            setMessage("")
+            return
+        }
+
+        const failedTest = PASSWORD_RULES.find((rule) => !rule.test(userPassword))
+
+        if (failedTest) {
+            setMessage(`Use 8+ characters with A–Z, a–z, 0–9, and a symbol (!@#$%^&*).`) 
+            return;
+        }
+        console.log("Submitting:", userPassword);
+    }
+
+
    
     return (
         <section className="fixed inset-0 w-full h-full flex justify-center items-center bg-black/60 font-mono">
@@ -40,7 +69,7 @@ const Login = () => {
                     </p>
                 </div>
 
-                <form className="space-y-6 w-[85%]" method="POST">
+                <form className="space-y-6 w-[85%]" method="POST" onSubmit={handleSubmit}>
                     <div className="">
                         <label
                             htmlFor="email"
@@ -72,9 +101,12 @@ const Login = () => {
                             id="password"
                             name="password"
                             placeholder="••••••••"
+                            minLength="8"
                             required
                             className="px-4 py-2 text-[13px] text-slate-900 rounded-none w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-1 focus:outline-orange-600 duration-300"
                         />
+                        {message && (<small className="text-[12px] tracking-tight text-neutral-500">{message}</small>)}
+
                     </div>
 
                     <div className="flex items-start flex-wrap gap-2">
@@ -83,7 +115,7 @@ const Login = () => {
                             id="remember"
                             name="remember"
                             type="checkbox"
-                            required
+                            // required
                             className="sr-only"
                         />
                         {/* Custom box */}
@@ -128,14 +160,15 @@ const Login = () => {
                         Sign in
                     </button>
 
-                    <div className="text-neutral-900 text-[14px] tracking-tight text-center">
-                        Don't have an account?{" "}
-                        <button
-                            className="text-orange-700 hover:underline ml-1 font-medium dark:text-orange-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded">
-                            Sign up
-                        </button>
-                    </div>
                 </form>
+                <div className="text-neutral-900 text-[14px] tracking-tight text-center">
+                    Don't have an account?
+                    <button
+                        onClick={() => navigate("/Signup")}
+                        className="text-orange-700 cursor-pointer hover:underline ml-1 font-medium dark:text-orange-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded">
+                        Sign up
+                    </button>
+                </div>
             </div>
             </div>
 
