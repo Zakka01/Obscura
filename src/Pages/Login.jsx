@@ -105,7 +105,7 @@ const Login = () => {
                             required
                             className="px-4 py-2 text-[13px] text-slate-900 rounded-none w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-1 focus:outline-orange-600 duration-300"
                         />
-                        {message && (<small className="text-[12px] tracking-tight text-neutral-500">{message}</small>)}
+                        {message && (<small className="text-[12px] text-red-700 tracking-tight">{message}</small>)}
 
                     </div>
 

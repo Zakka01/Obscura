@@ -12,7 +12,6 @@ function App() {
 
   return (
       <div>
-
         <Routes location={backgroundLocation || location}>
           <Route path="/" element={<Home />} />
 

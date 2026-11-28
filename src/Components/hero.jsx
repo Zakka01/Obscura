@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from "react"
 import useFetch from "../hooks/useFetch"
 import MasonryGallery from "./MasonryGallery"
+import Pagination  from "@/Components/loading-ui/pagination"
+
 
 const Hero = () => {
 
@@ -46,7 +48,10 @@ const Hero = () => {
                         </div>
 
                         {/* images */}
-                        <MasonryGallery images={debouncedSearch ? (searchedImages.results || []) : popularImages} loading={isLoading} />
+                        <div className="mb-10 flex items-center flex-col w-full">
+                            <MasonryGallery images={debouncedSearch ? (searchedImages.results || []) : popularImages} loading={isLoading} />
+                            <Pagination/>
+                        </div>
 
                     </div>
             </section>

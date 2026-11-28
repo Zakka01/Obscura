@@ -16,6 +16,7 @@ const PopUp = (props) => {
     const navigate = useNavigate()
 
     const statics = useFetch(`https://api.unsplash.com/photos/${props.image.id}/statistics`)
+    const suggested_images = useFetch(`https://api.unsplash.com/search/photos?query=${props.image.alt_description}&per_page=15`)
 
     const handleDownload = async () => {
         const response = await fetch(props.image.urls.full);
@@ -59,6 +60,8 @@ const PopUp = (props) => {
         }
     ]
 
+    // console.log(suggested_images)
+
     return (
         <>
             <section className="fixed inset-0 w-full h-full flex justify-center items-center bg-black/50">
@@ -69,7 +72,7 @@ const PopUp = (props) => {
                     <img src={plus} className="rotate-45 h-6 w-6 object-contain"/>
                 </div>
 
-                <div className="rounded-none z-100 fixed bg-neutral-100 border border-neutral-300/80 w-[80%] h-screen mt-8 pb-10 items-center flex flex-col gap-5 overflow-auto">
+                <div className="rounded-none z-100 fixed bg-neutral-100 border border-neutral-300/80 w-[80%] h-screen mt-8 pb-10 flex flex-col gap-5 overflow-auto">
 
                     {/* top things */}
                     <header className="relative flex flex-row justify-between w-full px-6 py-4">
@@ -93,7 +96,7 @@ const PopUp = (props) => {
                     </header>
 
                     {/* image */}
-                    <div className="h-[80%] w-[80%] relative flex justify-center items-center">
+                    <div className="h-[80%] w-full relative flex justify-center items-center">
                         <img
                                 src={props.image.urls.regular}
                                 alt={props.image.description}
@@ -102,10 +105,6 @@ const PopUp = (props) => {
                     </div>
 
                     {/* bottom details 1*/}
-                    <div className="relative flex flex-col w-full px-10 font-mono">
-                        <p className="text-[13px] tracking-tight text-black">- {props.image.description || props.image.alt_description}</p>
-                    </div>
-
                     <div className="relative flex flex-row items-center justify-between w-full px-10 py-2 font-mono">
                         <div className="flex flex-row gap-30">
                             <div>
@@ -125,6 +124,12 @@ const PopUp = (props) => {
                         </button>
                     </div>
 
+                    {/* description */}
+                    <div className="relative flex flex-col w-[80%] px-10 font-mono">
+                        <p className="text-[13px] tracking-tight leading-5 text-black">{props.image.description || props.image.alt_description}</p>
+                    </div>
+
+                    {/* Image data */}
                     <div className="relative flex flex-col w-full px-10 py-0 font-mono text-[12px]">
                         {Details.map(item => (
                             <div key={item.id}>
@@ -137,6 +142,11 @@ const PopUp = (props) => {
                                 }
                             </div>
                         ))}
+                    </div>
+
+                    {/* suggested Images */}
+                    <div className="w-full">
+                        
                     </div>
                 </div>
             </section>

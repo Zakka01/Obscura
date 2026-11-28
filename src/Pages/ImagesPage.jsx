@@ -2,6 +2,7 @@ import React from "react";
 import MasonryGallery from "../Components/MasonryGallery";
 import useFetch from "../hooks/useFetch";
 import Nav from "../Components/nav";
+import Pagination from "@/Components/loading-ui/pagination";
 
 const ImagesPage = (props) => {
 
@@ -18,7 +19,12 @@ const ImagesPage = (props) => {
                         <p className="text-[12px] tracking-tight">Curated by Unsplash</p>
                         {/* <h4 className="mt-3 text-[15px] text-neutral-800 tracking-tighter">From epic drone shots to inspiring moments in nature — enjoy the best <br /> background for your desktop or mobile.</h4> */}
                     </div>
-                    <MasonryGallery images={images.results || []} loading={isLoading}/>
+
+                    <div className="mb-10 flex items-center flex-col w-full">
+                        <MasonryGallery images={images.results || []} loading={isLoading}/>
+                        <Pagination/>
+                    </div>
+
                 </div>
             </div>
         </>

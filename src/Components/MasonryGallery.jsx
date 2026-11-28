@@ -12,7 +12,7 @@ const MasonryGallery = (props) => {
 
     return (
         <div className="w-full max-h-[200rem] overflow-hidden mb-20 mask-[linear-gradient(to_bottom,black_95%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_95%,transparent_100%)]">
-            <div className="w-full columns-2 md:columns-3 gap-4 ">
+            <div className="w-full columns-2 md:columns-3 gap-4">
 
                 {props.loading ? (
                     Array.from({ length: 21 }).map((_, index) => (
