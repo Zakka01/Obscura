@@ -1,7 +1,7 @@
 
 import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
 
-export default function Pagination() {
+export default function Pagination(props) {
   const base =
     "inline-flex size-9 items-center justify-center font-helvetica text-xs transition-colors hover:cursor-pointer";
 
@@ -14,12 +14,14 @@ export default function Pagination() {
         <ChevronLeft size={16} />
       </button>
 
-      <button className={`${base} bg-transparent border hover:bg-neutral-200 border-neutral-800 text-neutral-900 font-medium`}>
+      <button onClick={() => props.setPage(1)} className={`${base} bg-transparent border hover:bg-neutral-200 border-neutral-800 text-neutral-900 font-medium`}>
         1
       </button>
 
       {[2, 3, 4, 5].map((n) => (
         <button
+          onClick={() => props.setPage(props.page + n)}
+          onScroll={top}
           key={n}
           className={`${base} text-neutral-600 hover:bg-neutral-100`}
         >
