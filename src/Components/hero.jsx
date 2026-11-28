@@ -28,13 +28,13 @@ const Hero = () => {
 
     return (
         <>
-            <section className="relative w-full h-full top-0">
+            <section className="relative w-full h-full lg:top-10 xl:top-5">
                     <div className="flex flex-col gap-7 items-center">
                         
                         {/* Headlines */}
-                        <div className="flex flex-col items-center gap-2 text-center">
-                            <h1 id="headline" className=" text-neutral-700 font-helvetica leading-25 md:leading-30 tracking-tighter [word-spacing:2px]">Find Your Next <br /> <span id="headine_part" className="font-benton italic text-orange-600">Obsession</span> </h1>
-                            <p id="tagline" className="relative text-neutral-500 text-[11px] md:text-[14px] lg:text-[15px] tracking-tight">The internet’s source for visuals. <span className="underline ">Powered by creators</span> everywhere.</p>
+                        <div className="flex flex-col items-center gap-3 md:gap-5 text-center">
+                            <h1 className="text-neutral-700 text-[clamp(2rem,11vw,13rem)] xl:text-[clamp(2rem,10vw,13rem)] font-helvetica leading-13 md:leading-16 lg:leading-23 xl:leading-25 tracking-tighter">Find Your Next <br /> <span className="font-benton text-[clamp(2rem,15vw,16rem)] lg:text-[clamp(2rem,16vw,16rem)] xl:text-[clamp(2rem,14vw,16rem)] italic text-orange-600">Obsession</span> </h1>
+                            <p className="relative text-neutral-500 font-helvetica text-[11px] md:text-[14px] lg:text-[15px] tracking-tight">The internet’s source for visuals. <span className="underline ">Powered by creators</span> everywhere.</p>
                         </div>
 
                         {/* Search */}
@@ -43,7 +43,7 @@ const Hero = () => {
                                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 30 30" fill="#6B7280">
                                     <path d="M13 3C7.489 3 3 7.489 3 13s4.489 10 10 10a9.95 9.95 0 0 0 6.322-2.264l5.971 5.971a1 1 0 1 0 1.414-1.414l-5.97-5.97A9.95 9.95 0 0 0 23 13c0-5.511-4.489-10-10-10m0 2c4.43 0 8 3.57 8 8s-3.57 8-8 8-8-3.57-8-8 3.57-8 8-8"/>
                                 </svg>
-                                <input  value={searchValue} onChange={(e) => setSearchValue(e.target.value)} type="text" placeholder="Search photos and illustrations" className="w-full h-full font-mono  outline-none text-gray-800 placeholder-gray-400 text-[9px] lg:text-[13px]" />
+                                <input  value={searchValue} onChange={(e) => setSearchValue(e.target.value)} type="text" placeholder="Search photos and illustrations" className="w-full h-full font-mono  outline-none text-gray-800 placeholder-gray-400 text-[12px] lg:text-[13px]" />
                             </div>
                         </div>
 

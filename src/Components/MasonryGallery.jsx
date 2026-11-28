@@ -11,8 +11,8 @@ const MasonryGallery = (props) => {
     const skeletonHeights = ["h-64", "h-96", "h-72", "h-80", "h-60", "h-96"];
 
     return (
-        <div className="w-full max-h-[200rem] overflow-hidden mb-20 mask-[linear-gradient(to_bottom,black_95%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_95%,transparent_100%)]">
-            <div className="w-full columns-2 md:columns-3 gap-4">
+        <div className="w-full max-h-[300rem] md:max-h-[370rem] lg:max-h-[430rem] xl:max-h-[250rem] overflow-hidden mb-20 mask-[linear-gradient(to_bottom,black_95%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_95%,transparent_100%)]">
+            <div className="w-full columns-2 xl:columns-3 gap-4">
 
                 {props.loading ? (
                     Array.from({ length: 21 }).map((_, index) => (

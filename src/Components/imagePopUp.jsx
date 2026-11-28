@@ -8,6 +8,7 @@ import location from "../assets/location.svg"
 import calendar from "../assets/calendar.svg"
 import camera from "../assets/camera.svg"
 import badge from "../assets/badge.svg"
+import MasonryGallery from "./MasonryGallery";
 
 
 const PopUp = (props) => {
@@ -16,7 +17,7 @@ const PopUp = (props) => {
     const navigate = useNavigate()
 
     const statics = useFetch(`https://api.unsplash.com/photos/${props.image.id}/statistics`)
-    const suggested_images = useFetch(`https://api.unsplash.com/search/photos?query=${props.image.alt_description}&per_page=15`)
+    const suggested_images = useFetch(`https://api.unsplash.com/search/photos?query=${props.image.alt_description}&per_page=18`)
 
     const handleDownload = async () => {
         const response = await fetch(props.image.urls.full);
@@ -60,7 +61,7 @@ const PopUp = (props) => {
         }
     ]
 
-    // console.log(suggested_images)
+    console.log()
 
     return (
         <>
@@ -69,7 +70,7 @@ const PopUp = (props) => {
                 <div 
                     onClick={() => navigate(-1)}
                     className="fixed top-5 right-5 z-50 bg-white h-8 w-8 rounded-none flex items-center justify-center cursor-pointer shadow-md border border-transparent hover:border-neutral-600 duration-200">
-                    <img src={plus} className="rotate-45 h-6 w-6 object-contain"/>
+                    <img draggable="false" src={plus} className="rotate-45 h-6 w-6 object-contain"/>
                 </div>
 
                 <div className="rounded-none z-100 fixed bg-neutral-100 border border-neutral-300/80 w-[80%] h-screen mt-8 pb-10 flex flex-col gap-5 overflow-auto">
@@ -77,15 +78,15 @@ const PopUp = (props) => {
                     {/* top things */}
                     <header className="relative flex flex-row justify-between w-full px-6 py-4">
                         <div className="flex flex-row justify-center items-center gap-3">
-                            <img className="h-7 w-7 object-cover rounded-full" src={props.image.user.profile_image.large} alt="" />
+                            <img draggable="false" className="h-7 w-7 object-cover rounded-full" src={props.image.user.profile_image.large} alt="" />
                             <p className="text-neutral-900 tracking-tighter font-bold font-mono text-[10px] lg:text-[13px]">{props.image.user.name}</p>
                         </div>
 
                         <div className="flex flex-row justify-center gap-3">
                             {icons.map(icon => (
 
-                                <div key={icon} className="group border rounded-sm border-neutral-400 py-1 px-2 hover:border-neutral-950 duration-300 cursor-pointer flex justify-center items-center">
-                                    <img className="h-4 opacity-40 group-hover:opacity-100 duration-300" src={icon} alt="" />
+                                <div key={icon} className="group border rounded-none border-neutral-400 py-1 px-2 hover:border-neutral-950 duration-300 cursor-pointer flex justify-center items-center">
+                                    <img draggable="false" className="h-4 opacity-40 group-hover:opacity-100 duration-300" src={icon} alt="" />
                                 </div>
 
                             ))}
@@ -98,9 +99,10 @@ const PopUp = (props) => {
                     {/* image */}
                     <div className="h-[80%] w-full relative flex justify-center items-center">
                         <img
+                                draggable="false"
                                 src={props.image.urls.regular}
                                 alt={props.image.description}
-                                className="max-w-full max-h-full object-contain rounded-lg"
+                                className="max-w-full max-h-full object-contain rounded-none"
                         />
                     </div>
 
@@ -108,18 +110,18 @@ const PopUp = (props) => {
                     <div className="relative flex flex-row items-center justify-between w-full px-10 py-2 font-mono">
                         <div className="flex flex-row gap-30">
                             <div>
-                                <p className="text-[13px]">Views</p>
-                                <p className="text-[16px] text-black font-bold">{statics?.views?.total.toLocaleString('en-US') ?? 0}</p>
+                                <p className="text-[13px] text-neutral-500">Views</p>
+                                <p className="text-[14px] text-black font-medium">{statics[0]?.views?.total ?? 0}</p>
                             </div>
 
                             <div>
-                                <p className="text-[13px]">Downloads</p>
-                                <p className="text-[16px] text-black font-bold">{statics?.downloads?.total.toLocaleString('en-US') ?? 0}</p>
+                                <p className="text-[13px] text-neutral-500">Downloads</p>
+                                <p className="text-[14px] text-black font-medium">{statics[0]?.downloads?.total ?? 0}</p>
                             </div>
                         </div>
 
-                        <button className="font-mono h-8 px-4 py-0 text-neutral-600 border border-neutral-400 hover:border-neutral-900 cursor-pointer rounded-sm uppercase text-[12px] leading-none duration-300 flex flex-row items-center gap-2"> 
-                            <img className="h-4" src={share} alt="" />
+                        <button className="font-mono h-8 px-4 py-0 text-neutral-600 border border-neutral-400 hover:border-neutral-900 cursor-pointer rounded-none uppercase text-[12px] leading-none duration-300 flex flex-row justify-center items-center gap-2"> 
+                            <img draggable="false" className="h-3" src={share} alt="" />
                             <span>Share</span>
                         </button>
                     </div>
@@ -136,8 +138,8 @@ const PopUp = (props) => {
 
                                 {item.text &&
                                     <div className="flex items-center gap-2">
-                                        <img className="h-4 opacity-40" src={item.icon} alt="" /> 
-                                        <p>{item.text}</p>    
+                                        <img draggable="false" className="h-4 opacity-40" src={item.icon} alt="" /> 
+                                        <p className="text-neutral-500">{item.text}</p>    
                                     </div>
                                 }
                             </div>
@@ -145,9 +147,12 @@ const PopUp = (props) => {
                     </div>
 
                     {/* suggested Images */}
-                    <div className="w-full">
-                        
-                    </div>
+                    {suggested_images &&
+                        <div className="w-full columns-2 xl:columns-3 px-10 py-0 flex flex-col mt-12 max-h-[170rem]">
+                            <h2 className="uppercase font-mono text-[17px] font-bold mb-3">Related Images</h2>
+                            <MasonryGallery images={suggested_images?.[0]?.results ?? []} loading={null} />
+                        </div>
+                    }
                 </div>
             </section>
         </>
