@@ -63,7 +63,7 @@ const Login = () => {
                 <img className="h-7 w-7 cursor-pointer" src={un} alt="" />
                 <div className="text-center">
                     <h1 className="text-orange-600 tracking-tight font-benton font-bold text-6xl">
-                        Welcome !
+                        Welcome back!
                     </h1>
                     <p className="text-[13px] tracking-tight">
                         Please enter your informations to login

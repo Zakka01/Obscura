@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import bookmark from "../assets/bookmark-svgrepo-com.svg"
 import plus from "../assets/plus-sign-stroke-rounded.svg"
@@ -15,19 +15,21 @@ const PopUp = (props) => {
 
     const icons = [bookmark, plus]
     const navigate = useNavigate()
+    const PopupRef = useRef(null)
+    const [selectedImage, setSelectedImage] = useState(props.image);
 
-    const statics = useFetch(`https://api.unsplash.com/photos/${props.image.id}/statistics`)
-    const suggested_images = useFetch(`https://api.unsplash.com/search/photos?query=${props.image.alt_description}&per_page=18`)
+    const statics = useFetch(`https://api.unsplash.com/photos/${selectedImage.id}/statistics`)
+    const suggested_images = useFetch(`https://api.unsplash.com/search/photos?query=${selectedImage.alt_description}&per_page=18`)
 
     const handleDownload = async () => {
-        const response = await fetch(props.image.urls.full);
+        const response = await fetch(selectedImage.urls.full);
         const blob = await response.blob();
 
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
 
         link.href = url;
-        link.download = `${props.image.slug}.jpg`;
+        link.download = `${selectedImage.slug}.jpg`;
 
         link.click();
         URL.revokeObjectURL(url);
@@ -35,51 +37,49 @@ const PopUp = (props) => {
 
     let Details = [
         {
-            id: `${props.image.id}-location`,
+            id: `${selectedImage.id}-location`,
             icon: location,
-            text: props.image.user.location
+            text: selectedImage.user.location
         },
         {
-            id: `${props.image.id}-calendar`,
+            id: `${selectedImage.id}-calendar`,
             icon: calendar,
-            text: `Published on ${new Date(props.image.created_at).toLocaleDateString("en-US", {
+            text: `Published on ${new Date(selectedImage.created_at).toLocaleDateString("en-US", {
                 month: "long",
                 day: "numeric",
                 year: "numeric"
             })}`
         },
         {
-            id: `${props.image.id}-camera`,
+            id: `${selectedImage.id}-camera`,
             icon: camera,
-            text: `Image format ${props.image.height}/${props.image.width}`
+            text: `Image format ${selectedImage.height}/${selectedImage.width}`
         },
         {
-            id: `${props.image.id}-badge`,
+            id: `${selectedImage.id}-badge`,
             icon: badge,
             text: `Free to use under the Unsplash License`
 
         }
     ]
 
-    console.log()
 
     return (
         <>
             <section className="fixed inset-0 w-full h-full flex justify-center items-center bg-black/50">
-
                 <div 
                     onClick={() => navigate(-1)}
                     className="fixed top-5 right-5 z-50 bg-white h-8 w-8 rounded-none flex items-center justify-center cursor-pointer shadow-md border border-transparent hover:border-neutral-600 duration-200">
                     <img draggable="false" src={plus} className="rotate-45 h-6 w-6 object-contain"/>
                 </div>
 
-                <div className="rounded-none z-100 fixed bg-neutral-100 border border-neutral-300/80 w-[80%] h-screen mt-8 pb-10 flex flex-col gap-5 overflow-auto">
+                <div ref={PopupRef} className="rounded-none z-100 fixed bg-neutral-100 border border-neutral-300/80 w-[80%] h-screen mt-8 pb-10 flex flex-col gap-5 overflow-auto">
 
                     {/* top things */}
                     <header className="relative flex flex-row justify-between w-full px-6 py-4">
                         <div className="flex flex-row justify-center items-center gap-3">
-                            <img draggable="false" className="h-7 w-7 object-cover rounded-full" src={props.image.user.profile_image.large} alt="" />
-                            <p className="text-neutral-900 tracking-tighter font-bold font-mono text-[10px] lg:text-[13px]">{props.image.user.name}</p>
+                            <img draggable="false" className="h-7 w-7 object-cover rounded-full" src={selectedImage.user.profile_image.large} alt="" />
+                            <p className="text-neutral-900 tracking-tighter font-bold font-mono text-[10px] lg:text-[13px]">{selectedImage.user.name}</p>
                         </div>
 
                         <div className="flex flex-row justify-center gap-3">
@@ -100,8 +100,8 @@ const PopUp = (props) => {
                     <div className="h-[80%] w-full relative flex justify-center items-center">
                         <img
                                 draggable="false"
-                                src={props.image.urls.regular}
-                                alt={props.image.description}
+                                src={selectedImage.urls.regular}
+                                alt={selectedImage.description}
                                 className="max-w-full max-h-full object-contain rounded-none"
                         />
                     </div>
@@ -128,7 +128,7 @@ const PopUp = (props) => {
 
                     {/* description */}
                     <div className="relative flex flex-col w-[80%] px-10 font-mono">
-                        <p className="text-[13px] tracking-tight leading-5 text-black">{props.image.description || props.image.alt_description}</p>
+                        <p className="text-[13px] tracking-tight leading-5 text-black">{selectedImage.description || selectedImage.alt_description}</p>
                     </div>
 
                     {/* Image data */}
@@ -147,10 +147,15 @@ const PopUp = (props) => {
                     </div>
 
                     {/* suggested Images */}
-                    {suggested_images &&
+                    {suggested_images?.[0].results &&
                         <div className="w-full columns-2 xl:columns-3 px-10 py-0 flex flex-col mt-12 max-h-[170rem]">
                             <h2 className="uppercase font-mono text-[17px] font-bold mb-3">Related Images</h2>
-                            <MasonryGallery images={suggested_images?.[0]?.results ?? []} loading={null} />
+                            <MasonryGallery
+                                PopupRef={PopupRef}
+                                setSelectedImage={setSelectedImage}
+                                isPopupOpened={true}
+                                images={suggested_images?.[0]?.results ?? []}
+                                loading={null} />
                         </div>
                     }
                 </div>

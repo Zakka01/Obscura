@@ -73,7 +73,7 @@ const Nav = () => {
                     </div>
 
                     {/* Mobile Navbar */}
-                    <div className="w-full lg:hidden flex flex-row justify-between">
+                    <div className="w-full lg:hidden flex flex-row justify-between items-center">
 
                         <div className="flex justify-start"> 
                             {/* logo */}
@@ -82,7 +82,7 @@ const Nav = () => {
                         </div>
 
                                 
-                        <div className="flex justify-end text-[12px]">
+                        <div className="flex justify-end text-[10px]">
                              <button className="bg-(--orange-primary) px-5 py-2 text-(--text) cursor-pointer hover:text-neutral-100 duration-700">Log In</button>
                         </div>
                     </div>
