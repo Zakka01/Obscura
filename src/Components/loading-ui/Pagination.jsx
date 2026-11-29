@@ -1,48 +1,40 @@
+import { ChevronLeft, ChevronRight, Ellipsis} from "lucide-react";
 
-import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
 
-export default function Pagination(props) {
-  const base =
-    "inline-flex size-9 items-center justify-center font-helvetica text-xs transition-colors hover:cursor-pointer";
+const Pagination = ({ page, setPage }) => {
 
-  return (
-    <nav aria-label="Pagination" className="flex items-center gap-1">
-      <button
-        className={`${base} text-neutral-500 hover:bg-neutral-100`}
-        aria-label="Previous page"
-      >
-        <ChevronLeft size={16} />
-      </button>
+    const base = "inline-flex size-9 items-center justify-center font-helvetica text-xs transition-colors hover:cursor-pointer";
 
-      <button onClick={() => props.setPage(1)} className={`${base} bg-transparent border hover:bg-neutral-200 border-neutral-800 text-neutral-900 font-medium`}>
-        1
-      </button>
-
-      {[2, 3, 4, 5].map((n) => (
+    return (
+      <nav aria-label="Pagination" className="flex items-center gap-1">
         <button
-          onClick={() => props.setPage(props.page + n)}
-          onScroll={top}
-          key={n}
-          className={`${base} text-neutral-600 hover:bg-neutral-100`}
+          onClick={() => page > 1 && setPage(page - 1)}
+          className={`${base} text-neutral-500 hover:bg-neutral-100`}
+          aria-label="Previous page"
         >
-          {n}
+          <ChevronLeft size={16} />
         </button>
-      ))}
 
-      <span className={`${base} text-neutral-400`}>
-        <Ellipsis size={16} />
-      </span>
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+          <button
+            onClick={() => setPage(n)}
+            key={n}
+            className={`${base} ${page == n && "border border-neutral-800 hover:bg-neutral-200 text-neutral-900"} text-neutral-600 hover:bg-neutral-100`}
+          >
+            {n}
+          </button>
+        ))}
 
-      <button className={`${base} text-neutral-900 font-medium`}>
-        8
-      </button>
-
-      <button
-        className={`${base} text-neutral-500 hover:bg-neutral-100`}
-        aria-label="Next page"
-      >
-        <ChevronRight size={16} />
-      </button>
-    </nav>
-  );
+        <button
+          onClick={() => page < 10 && setPage(page + 1)}
+          className={`${base} text-neutral-500 hover:bg-neutral-100`}
+          aria-label="Next page"
+        >
+          <ChevronRight size={16} />
+        </button>
+      </nav>
+    );
 }
+
+
+export default Pagination

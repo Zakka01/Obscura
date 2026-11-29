@@ -6,6 +6,8 @@ import Pagination  from "@/Components/loading-ui/pagination"
 
 const Hero = () => {
 
+    const ContainerRef = useRef(null)
+
     const [searchValue, setSearchValue] = useState('')
     const [debouncedSearch, setDebouncedSearch] = useState('')
 
@@ -28,6 +30,19 @@ const Hero = () => {
         return () => clearTimeout(timer);
     }, [searchValue]);
 
+    useEffect(() => {
+        setPage(1);
+    }, [debouncedSearch]);
+
+    useEffect(() => {
+        ContainerRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, [page])
+
+    useEffect(() => {
+        window.scroll(0, 0)
+    }, [])
+
+
     return (
         <>
             <section className="relative w-full h-full lg:top-10 xl:top-5">
@@ -39,9 +54,11 @@ const Hero = () => {
                         <p className="relative text-neutral-500 font-helvetica text-[11px] md:text-[14px] lg:text-[15px] tracking-tight">The internet’s source for visuals. <span className="underline ">Powered by creators</span> everywhere.</p>
                     </div>
 
+                    <div className="h-0"  ref={ContainerRef} ></div>
+
                     {/* Search */}
                     <div className="w-full flex justify-center items-center">
-                        <div className="flex items-center border pl-3 gap-2 bg-transparent border-gray-500/30 focus-within:border-[#ed4f00] duration-300 h-10 rounded-sm overflow-hidden max-w-2xl w-full tracking-tighter">
+                        <div className="flex items-center border pl-3 gap-2 bg-transparent border-gray-500/30 focus-within:border-neutral-700 duration-300 h-10 rounded-sm overflow-hidden max-w-2xl w-full tracking-tighter">
                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 30 30" fill="#6B7280">
                                 <path d="M13 3C7.489 3 3 7.489 3 13s4.489 10 10 10a9.95 9.95 0 0 0 6.322-2.264l5.971 5.971a1 1 0 1 0 1.414-1.414l-5.97-5.97A9.95 9.95 0 0 0 23 13c0-5.511-4.489-10-10-10m0 2c4.43 0 8 3.57 8 8s-3.57 8-8 8-8-3.57-8-8 3.57-8 8-8"/>
                             </svg>

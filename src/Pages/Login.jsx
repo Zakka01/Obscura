@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import un from "../assets/unsplash.png";
 import plus from "../assets/plus-sign-stroke-rounded.svg"
 import { useNavigate } from "react-router";
+import { Eye } from "lucide-react";
 
 const Login = () => {
 
