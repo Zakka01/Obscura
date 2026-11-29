@@ -73,7 +73,7 @@ const PopUp = (props) => {
                     <img draggable="false" src={plus} className="rotate-45 h-6 w-6 object-contain"/>
                 </div>
 
-                <div ref={PopupRef} className="rounded-none z-100 fixed bg-neutral-100 border border-neutral-300/80 w-[80%] h-screen mt-8 pb-10 flex flex-col gap-5 overflow-auto">
+                <div ref={PopupRef} className="rounded-none z-100 fixed bg-neutral-100 border border-neutral-300/80 w-[85%] h-screen mt-8 pb-20 flex flex-col gap-5 overflow-auto">
 
                     {/* top things */}
                     <header className="relative flex flex-row justify-between w-full px-6 py-4">
@@ -147,7 +147,7 @@ const PopUp = (props) => {
                     </div>
 
                     {/* suggested Images */}
-                    {suggested_images?.[0].results &&
+                    {suggested_images?.[0].results?.length > 0 &&
                         <div className="w-full columns-2 xl:columns-3 px-10 py-0 flex flex-col mt-12 max-h-[170rem]">
                             <h2 className="uppercase font-mono text-[17px] font-bold mb-3">Related Images</h2>
                             <MasonryGallery
