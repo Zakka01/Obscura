@@ -15,6 +15,9 @@ function App() {
         <Routes location={backgroundLocation || location}>
           <Route path="/" element={<Home />} />
 
+          <Route path="/Login" element={<Login />} />
+          <Route path="/Images/:imageSlug"element={<PopUp />} />
+
           <Route path="/Images/Wallpapers" element={<ImagesPage type={"wallpapers"} />} />
           <Route path="/Images/street-photography" element={<ImagesPage type={"street photography"}/>} />
           <Route path="/Images/textures" element={<ImagesPage type={"textures"} />} />

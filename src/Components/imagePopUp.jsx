@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { useLocation, Navigate } from "react-router";
 import { useNavigate, useParams } from "react-router";
 import bookmark from "../assets/bookmark-svgrepo-com.svg"
 import plus from "../assets/plus-sign-stroke-rounded.svg"
@@ -12,14 +13,20 @@ import MasonryGallery from "./MasonryGallery";
 
 
 const PopUp = (props) => {
-
-    const icons = [bookmark, plus]
+    
     const navigate = useNavigate()
+    const location = useLocation()
+    const icons = [bookmark, plus]
+
+    if (!props.image) {
+        return <Navigate to="/" replace />;
+    }
+
     const PopupRef = useRef(null)
     const [selectedImage, setSelectedImage] = useState(props.image);
-
     const statics = useFetch(`https://api.unsplash.com/photos/${selectedImage.id}/statistics`)
     const suggested_images = useFetch(`https://api.unsplash.com/search/photos?query=${selectedImage.alt_description}&per_page=18`)
+
 
     const handleDownload = async () => {
         const response = await fetch(selectedImage.urls.full);
