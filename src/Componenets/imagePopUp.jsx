@@ -88,7 +88,7 @@ const PopUp = (props) => {
                             ))}
                             <button  
                                 onClick={handleDownload}
-                                className="bg-neutral-950 font-mono px-4 py-1 text-neutral-50 cursor-pointer rounded-sm uppercase text-[12px] hover:bg-neutral-700 duration-300">Download</button>
+                                className="bg-orange-600 font-mono px-4 py-1 text-neutral-50 cursor-pointer uppercase text-[12px] hover:bg-neutral-700 duration-300">Download</button>
                         </div>
                     </header>
 

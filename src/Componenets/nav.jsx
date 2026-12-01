@@ -1,12 +1,13 @@
 import React from "react";
 import un from "../assets/unsplash.png"
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 
 
 const Nav = () => {
 
     const navigate = useNavigate()
+    const location = useLocation()
 
     let Menu = [
         {
@@ -52,7 +53,14 @@ const Nav = () => {
 
                                 
                         <div className="flex flex-row justify-end gap-3 items-center text-[12px]">
-                            <button onClick={() => navigate("/login")} className="bg-[#ed4f00] shadow-2xl px-5 py-2 text-cyan-100 cursor-pointer hover:bg-[#b93e00] hover:text-neutral-100 duration-700">Log In</button>
+                            <button onClick={() => {
+                                        navigate("/Login", {
+                                            state: {
+                                                backgroundLocation: location
+                                        }})}}
+                                className="bg-orange-600 shadow-2xl px-5 py-2 text-cyan-100 cursor-pointer hover:bg-orange-700 hover:text-neutral-100 duration-700">
+                                    Log In
+                            </button>
                             
                             <button className="px-4 py-2 text-neutral-700 cursor-pointer border border-neutral-600 hover:border-[#ed4f00] hover:text-[#ed4f00] duration-500">Submit an image</button>
                         </div>
