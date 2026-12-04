@@ -61,7 +61,11 @@ const MasonryGallery = (props) => {
                             <div className="absolute rounded-none inset-0 bg-black/0 w-full h-full group-hover:bg-black/40 duration-100">
                                 <div className="flex flex-row gap-2 opacity-0 group-hover:opacity-100 absolute top-2 right-2 duration-100">
                                     {icons.map(icon => (
-                                        <div key={icon} className="w-9 h-8 bg-white rounded-none py-1 px-2 flex justify-center items-center">
+                                        <div
+                                            onClick={(e) => {
+                                                e.stopPropagation()
+                                            }} 
+                                            key={icon} className="w-9 h-8 bg-neutral-200 hover:bg-neutral-50 rounded-xs py-1 px-2 flex justify-center items-center duration-100">
                                             <img draggable="false" className="h-4" src={icon} alt="" />
                                         </div>
                                     ))}

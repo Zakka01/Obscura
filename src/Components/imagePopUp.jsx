@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { useLocation, Navigate } from "react-router";
 import { useNavigate, useParams } from "react-router";
 import bookmark from "../assets/bookmark-svgrepo-com.svg"
@@ -25,7 +25,7 @@ const PopUp = (props) => {
     const PopupRef = useRef(null)
     const [selectedImage, setSelectedImage] = useState(props.image);
     const statics = useFetch(`https://api.unsplash.com/photos/${selectedImage.id}/statistics`)
-    const suggested_images = useFetch(`https://api.unsplash.com/search/photos?query=${selectedImage.alt_description}&per_page=18`)
+    const suggested_images = useFetch(`https://api.unsplash.com/search/photos?query=${selectedImage.alt_description}&per_page=30`)
 
 
     const handleDownload = async () => {
@@ -70,6 +70,14 @@ const PopUp = (props) => {
         }
     ]
 
+
+    // prevent document body scroll when Popup open
+    useEffect(() => {
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, []);
 
     return (
         <>

@@ -19,12 +19,13 @@ const Pagination = ({ page, setPage }) => {
           <button
             onClick={() => setPage(n)}
             key={n}
-            className={`${base} ${page == n && "bg-orange-600 hover:bg-orange-700 text-white"} hidden sm:inline-flex text-neutral-600 hover:bg-neutral-100`}
+            className={`${base} ${page == n && "bg-orange-600 hover:bg-orange-700 text-white shadow-xs"} hidden sm:inline-flex text-neutral-600 hover:bg-neutral-100`}
           >
             {n}
           </button>
         ))}
 
+        {/* Mobile */}
         <button className={`${base} border border-neutral-800 bg-neutral-200 text-neutral-900 inline-flex sm:hidden`}
           >
             {page}

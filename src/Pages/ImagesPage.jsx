@@ -3,6 +3,7 @@ import MasonryGallery from "../Components/MasonryGallery";
 import useFetch from "../hooks/useFetch";
 import Nav from "../Components/nav";
 import Pagination from "@/Components/loading-ui/pagination";
+import Footer from "@/Components/footer";
 
 const ImagesPage = (props) => {
 
@@ -25,8 +26,9 @@ const ImagesPage = (props) => {
 
     return (
         <>
-            <div ref={ContainerRef} className="px-12 lg:px-30 h-screen w-full flex flex-col gap-20 font-mono bg-(--bg)">
+            <div ref={ContainerRef} className="px-12 lg:px-30 w-full flex flex-col gap-10 font-mono bg-(--bg)">
                 <Nav/>
+
                 <div>
                     <div className="mb-5 flex flex-col gap-1">
                         <h1 className="text-xl text-neutral-800 uppercase font-black font-mono leading-4"> {props.type} </h1>
@@ -39,7 +41,9 @@ const ImagesPage = (props) => {
                     </div>
 
                 </div>
+
             </div>
+            <Footer/>
         </>
     )
 }

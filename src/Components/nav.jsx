@@ -39,7 +39,7 @@ const Nav = () => {
 
     return (
         <>
-            <header className="relative top-5 h-20 w-full flex items-center font-mono text-sm font-medium uppercase whitespace-nowrap">
+            <header className="relative top-0 h-20 w-full flex items-center font-mono text-sm font-medium uppercase whitespace-nowrap">
                     {/* Desktop Navbar */}
                     <div className="hidden lg:flex w-full justify-between items-center">
 
@@ -63,7 +63,7 @@ const Nav = () => {
                                             state: {
                                                 backgroundLocation: location
                                         }})}}
-                                className="bg-(--orange-primary) shadow-2xl px-6 py-2 cursor-pointer hover:bg-(--orange-hover) text-neutral-100 duration-400">
+                                className="bg-(--orange-primary) shadow-2xl px-6 py-2 cursor-pointer hover:bg-(--orange-hover) text-neutral-100 duration-200">
                                     Log In
                             </button>
                             
@@ -71,6 +71,9 @@ const Nav = () => {
                         </div>
 
                     </div>
+
+
+
 
                     {/* Mobile Navbar */}
                     <div className="w-full lg:hidden flex flex-row justify-between items-center">
