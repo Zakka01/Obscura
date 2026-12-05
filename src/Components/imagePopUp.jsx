@@ -5,7 +5,7 @@ import bookmark from "../assets/bookmark-svgrepo-com.svg"
 import plus from "../assets/plus-sign-stroke-rounded.svg"
 import useFetch from "../hooks/useFetch";
 import share from "../assets/share.svg"
-import location from "../assets/location.svg"
+import locationIcon from "../assets/location.svg"
 import calendar from "../assets/calendar.svg"
 import camera from "../assets/camera.svg"
 import badge from "../assets/badge.svg"
@@ -45,7 +45,7 @@ const PopUp = (props) => {
     let Details = [
         {
             id: `${selectedImage.id}-location`,
-            icon: location,
+            icon: locationIcon,
             text: selectedImage.user.location
         },
         {
@@ -126,12 +126,12 @@ const PopUp = (props) => {
                         <div className="flex flex-row gap-30">
                             <div>
                                 <p className="text-[13px] text-neutral-500">Views</p>
-                                <p className="text-[14px] text-black font-medium">{statics[0]?.views?.total ?? 0}</p>
+                                <p className="text-[14px] text-black font-medium">{statics[0]?.views?.total.toLocaleString('en-US') ?? 0}</p>
                             </div>
 
                             <div>
                                 <p className="text-[13px] text-neutral-500">Downloads</p>
-                                <p className="text-[14px] text-black font-medium">{statics[0]?.downloads?.total ?? 0}</p>
+                                <p className="text-[14px] text-black font-medium">{statics[0]?.downloads?.total.toLocaleString('en-US') ?? 0}</p>
                             </div>
                         </div>
 

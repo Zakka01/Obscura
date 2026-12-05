@@ -4,8 +4,8 @@ import Home from "./Pages/Home";
 import PopUp from "./Components/imagePopUp";
 import "./App.css";
 import ImagesPage from "./Pages/ImagesPage"
-import Login from "./Pages/login"
-import Signup from "./Pages/SignUp"
+import Login from "./Pages/Login"
+import Signup from "./Pages/Signup"
 
 function App() {
   const location = useLocation();
@@ -28,7 +28,6 @@ function App() {
 
         {backgroundLocation && (
           <Routes>
-            <Route path="/Login" element={<Login />} />
             <Route path="/Images/:imageSlug"element={<PopUp image={location.state.image}/>} />
           </Routes>
         )}

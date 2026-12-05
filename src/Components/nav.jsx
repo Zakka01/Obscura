@@ -58,11 +58,8 @@ const Nav = () => {
 
                                 
                         <div className="flex flex-row justify-end gap-3 items-center text-[12px]">
-                            <button onClick={() => {
-                                        navigate("/Login", {
-                                            state: {
-                                                backgroundLocation: location
-                                        }})}}
+                            <button 
+                                onClick={() => {navigate("/Login")}}
                                 className="bg-(--orange-primary) shadow-2xl px-6 py-2 cursor-pointer hover:bg-(--orange-hover) text-neutral-100 duration-200">
                                     Log In
                             </button>

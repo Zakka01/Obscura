@@ -50,7 +50,11 @@ const Hero = () => {
                     
                     {/* Headlines */}
                     <div className="flex flex-col items-center gap-3 md:gap-5 text-center">
-                        <h1 className="text-neutral-400 text-[clamp(2rem,11vw,13rem)] xl:text-[clamp(2rem,10vw,13rem)] font-helvetica leading-8 sm:leading-13 md:leading-16 lg:leading-23 xl:leading-25 tracking-tighter">Find Your Next <br /> <span className="font-benton text-[clamp(2rem,15vw,16rem)] lg:text-[clamp(2rem,16vw,16rem)] xl:text-[clamp(2rem,14vw,16rem)] italic text-(--orange-primary)">Obsession</span> </h1>
+                        <h1 className="text-neutral-400 text-[clamp(2rem,11vw,13rem)] xl:text-[clamp(2rem,10vw,13rem)] font-helvetica leading-8 sm:leading-13 md:leading-16 lg:leading-23 xl:leading-25 tracking-tighter">
+                            <span className="mask-[linear-gradient(to_bottom,black_40%,transparent_100%)] tracking-[-0.06em]">Find Your Next</span>
+                            <br />
+                            <span className="mask-[linear-gradient(to_bottom,black_50%,transparent_100%)] font-benton text-[clamp(2rem,15vw,16rem)] lg:text-[clamp(2rem,16vw,16rem)] xl:text-[clamp(2rem,14vw,16rem)] italic text-(--orange-primary)">Obsession</span>
+                        </h1>
                         <p className="relative text-neutral-500 font-helvetica leading-2 sm:leading-10 text-[9px] sm:text-[11px] md:text-[14px] lg:text-[15px] tracking-tight">The internet’s source for visuals. <span className="underline ">Powered by creators</span> everywhere.</p>
                     </div>
 
