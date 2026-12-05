@@ -65,8 +65,8 @@ const MasonryGallery = (props) => {
                                             onClick={(e) => {
                                                 e.stopPropagation()
                                             }} 
-                                            key={icon} className="w-8 h-7 bg-neutral-200 hover:bg-neutral-50 rounded-none py-1 px-2 flex justify-center items-center duration-100">
-                                            <img draggable="false" className="h-3 w-4" src={icon} alt="" />
+                                            key={icon} className="w-9 h-8 shadow-2xl bg-neutral-200/10 backdrop-blur-lg border border-neutral-200/30 hover:border-none hover:bg-neutral-900/20 duration-200 rounded-none py-1 px-2 flex justify-center items-center">
+                                            <img draggable="false" className="h-4 w-5 invert" src={icon} alt="" />
                                         </div>
                                     ))}
                                 </div>
