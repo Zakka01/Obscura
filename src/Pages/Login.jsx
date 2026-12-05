@@ -160,7 +160,7 @@ const Login = () => {
                                 duration-400 cursor-pointer px-4 py-1 bg-neutral-700/0 font-helvetica tracking-tight">
 
                         <img src={HomeIcon} className="h-3.5 invert" alt="" />
-                        <span>Home</span>
+                        <span>Go Back</span>
                     </button>
                     <img draggable="false" src={LoginImage} className="w-full h-full object-cover" alt="" />
                 </div>

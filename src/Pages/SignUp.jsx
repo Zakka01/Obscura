@@ -88,8 +88,8 @@ const signup = () => {
                                 flex flex-row justify-center items-center gap-2 backdrop-blur-sm hover:backdrop-blur-none
                                 duration-400 cursor-pointer px-4 py-1 bg-neutral-700/0 font-helvetica tracking-tight">
 
-                        <img src={HomeIcon} className="h-3.5 invert" alt="" />
-                        <span>Home</span>
+                        <img src={HomeIcon} className="h-3.5 mb-0.5 invert" alt="" />
+                        <span>Go Back</span>
                     </button>
                 </div>
 
